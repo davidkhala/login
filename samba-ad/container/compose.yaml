@@ -1,0 +1,24 @@
+services:
+  samba-ad:
+    image: docker.io/linkacloud/samba-ad:latest
+    container_name: samba-ad
+    hostname: dc1
+    restart: unless-stopped
+    ports:
+      - "389" # LDAP
+      - "636" # LDAPS
+      - "3268" # Global Catalog
+      - "3269" # Global Catalog SSL
+    environment:
+      SAMBA_DC_REALM: ${REALM:-corp.example.com}
+      SAMBA_DC_DOMAIN: ${DOMAIN:-CORP}
+      SAMBA_DC_ADMIN_PASSWORD: ${ADMIN_PASSWORD:?ADMIN_PASSWORD is required}
+    volumes:
+      - samba_etc:/etc/samba
+      - samba_data:/var/lib/samba
+      - samba_log:/var/log/samba
+
+volumes:
+  samba_etc:
+  samba_data:
+  samba_log:
